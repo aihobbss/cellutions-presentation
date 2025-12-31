@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cellutions Automation Project Overview</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Work+Sans:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #252525;
+            --accent-yellow: #FDB913;
+            --accent-blue: #A8D5E5;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --border-color: #333333;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --error: #ef4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-yellow);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-yellow);
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-yellow);
+        }
+        
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            padding: 2rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(253, 185, 19, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-yellow) 0%, var(--accent-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Before/After Section */
+        .before-after {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .comparison-card {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .comparison-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .comparison-card.before {
+            border-left: 3px solid var(--error);
+        }
+        
+        .comparison-card.after {
+            border-left: 3px solid var(--success);
+        }
+        
+        .comparison-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .comparison-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .comparison-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .comparison-card.before li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            color: var(--error);
+        }
+        
+        .comparison-card.after li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin: 3rem 0 2rem 0;
+            border-bottom: 2px solid var(--border-color);
+            overflow-x: auto;
+        }
+        
+        .tab {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+        
+        .tab:hover {
+            color: var(--accent-yellow);
+        }
+        
+        .tab.active {
+            color: var(--accent-yellow);
+            border-bottom-color: var(--accent-yellow);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Content Cards */
+        .content-card {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid var(--border-color);
+        }
+        
+        .content-card h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-yellow);
+        }
+        
+        .content-card h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem 0;
+            color: var(--accent-blue);
+        }
+        
+        /* Accordion */
+        .accordion-item {
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            margin: 1rem 0;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        
+        .accordion-header {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+        
+        .accordion-header:hover {
+            background: rgba(253, 185, 19, 0.1);
+        }
+        
+        .accordion-header h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .accordion-icon {
+            transition: transform 0.3s;
+        }
+        
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .accordion-item.active .accordion-content {
+            max-height: 2000px;
+        }
+        
+        .accordion-body {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+        }
+        
+        /* Slack Mockup */
+        .slack-mockup {
+            background: #1a1d21;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border: 1px solid #2c2d30;
+        }
+        
+        .slack-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #2c2d30;
+        }
+        
+        .slack-channel {
+            font-weight: 600;
+            color: #ffffff;
+        }
+        
+        .slack-message {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .slack-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 4px;
+            background: var(--accent-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--bg-primary);
+            flex-shrink: 0;
+        }
+        
+        .slack-content {
+            flex: 1;
+        }
+        
+        .slack-author {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .slack-time {
+            color: #949494;
+            font-size: 0.875rem;
+            margin-left: 0.5rem;
+        }
+        
+        .slack-text {
+            color: #d1d2d3;
+            line-height: 1.5;
+        }
+        
+        .slack-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .slack-image {
+            width: 100%;
+            height: 150px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .slack-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .slack-button {
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            border: 1px solid #2c2d30;
+            background: #1a1d21;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+        
+        .slack-button:hover {
+            background: #2c2d30;
+            border-color: var(--accent-yellow);
+        }
+        
+        .slack-button.primary {
+            background: #1264a3;
+            border-color: #1264a3;
+        }
+        
+        .slack-button.primary:hover {
+            background: #0b4c8c;
+        }
+        
+        .slack-divider {
+            border-top: 1px solid #2c2d30;
+            margin: 1rem 0;
+        }
+        
+        .slack-field {
+            margin: 0.5rem 0;
+        }
+        
+        .slack-field-label {
+            font-weight: 600;
+            color: #949494;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .slack-field-value {
+            color: #d1d2d3;
+        }
+        
+        /* Conversation Mockup */
+        .conversation-mockup {
+            background: var(--bg-tertiary);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            max-width: 600px;
+        }
+        
+        .message {
+            margin: 1rem 0;
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .message.user {
+            flex-direction: row-reverse;
+        }
+        
+        .message-bubble {
+            max-width: 70%;
+            padding: 0.75rem 1rem;
+            border-radius: 15px;
+        }
+        
+        .message.bot .message-bubble {
+            background: rgba(253, 185, 19, 0.2);
+            border: 1px solid var(--accent-yellow);
+        }
+        
+        .message.user .message-bubble {
+            background: rgba(168, 213, 229, 0.2);
+            border: 1px solid var(--accent-blue);
+        }
+        
+        .message-sender {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+        
+        /* Google Sheet Mockup */
+        .sheet-mockup {
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .sheet-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .sheet-table th {
+            background: var(--bg-secondary);
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid var(--accent-yellow);
+            font-size: 0.875rem;
+        }
+        
+        .sheet-table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.875rem;
+        }
+        
+        .sheet-table tr:hover {
+            background: rgba(253, 185, 19, 0.05);
+        }
+        
+        /* Calendar Mockup */
+        .calendar-mockup {
+            background: var(--bg-tertiary);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+        
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            font-size: 0.875rem;
+        }
+        
+        .calendar-day.header {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        
+        .calendar-day.booked {
+            background: rgba(253, 185, 19, 0.2);
+            border-color: var(--accent-yellow);
+        }
+        
+        .calendar-day.available {
+            background: rgba(74, 222, 128, 0.1);
+            border-color: var(--success);
+            cursor: pointer;
+        }
+        
+        .calendar-day.available:hover {
+            background: rgba(74, 222, 128, 0.2);
+        }
+        
+        /* Flow Diagram */
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            overflow-x: auto;
+            padding: 1rem 0;
+        }
+        
+        .flow-step {
+            min-width: 200px;
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 2px solid var(--border-color);
+            text-align: center;
+            position: relative;
+        }
+        
+        .flow-step.highlight {
+            border-color: var(--accent-yellow);
+            background: rgba(253, 185, 19, 0.1);
+        }
+        
+        .flow-step h4 {
+            margin-bottom: 0.5rem;
+            color: var(--accent-yellow);
+        }
+        
+        .flow-arrow {
+            color: var(--accent-blue);
+            font-size: 2rem;
+        }
+        
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .checklist li {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-yellow);
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+        
+        .checklist-icon {
+            color: var(--accent-yellow);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .checklist-content h4 {
+            margin-bottom: 0.25rem;
+        }
+        
+        .checklist-content p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        /* Code Block */
+        .code-block {
+            background: #000000;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+        
+        .code-block code {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--accent-blue);
+        }
+        
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin: 0.25rem;
+        }
+        
+        .badge.warning {
+            background: rgba(251, 191, 36, 0.2);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+        
+        .badge.success {
+            background: rgba(74, 222, 128, 0.2);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+        
+        .badge.info {
+            background: rgba(168, 213, 229, 0.2);
+            color: var(--accent-blue);
+            border: 1px solid var(--accent-blue);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .before-after {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                overflow-x: scroll;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo-container">
+            <div class="logo-text">CELLUTIONS</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#overview" class="active">Overview</a></li>
+            <li><a href="#system">System</a></li>
+            <li><a href="#requirements">Requirements</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>Phone Reselling Automation System</h1>
+            <p>Transform your manual quote process into an intelligent, automated workflow that handles customer interactions, pricing, scheduling, and pickup management.</p>
+        </section>
+
+        <section class="before-after">
+            <div class="comparison-card before">
+                <h3>❌ Current Process</h3>
+                <ul>
+                    <li>Manually respond to every message on Meta Business Suite</li>
+                    <li>Ask repetitive questions about phone model, condition, carrier status</li>
+                    <li>Request and review photos individually</li>
+                    <li>Calculate and send quotes one by one</li>
+                    <li>Coordinate pickup times via back-and-forth messaging</li>
+                    <li>Track addresses and payment amounts manually</li>
+                    <li>Spend hours daily on repetitive communication</li>
+                </ul>
+            </div>
+            <div class="comparison-card after">
+                <h3>✅ Automated System</h3>
+                <ul>
+                    <li>AI agent handles all initial customer conversations</li>
+                    <li>Automatically collects phone specs, condition, and carrier info</li>
+                    <li>Smart photo collection with quality grading system</li>
+                    <li>Instant quotes from pricing database</li>
+                    <li>Automated scheduling with calendar integration</li>
+                    <li>Centralized Slack dashboard for all pickups</li>
+                    <li>Focus only on grading photos and completing pickups</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="journey">Customer Journey</button>
+            <button class="tab" data-tab="ai">AI Agent</button>
+            <button class="tab" data-tab="slack">Slack Dashboard</button>
+            <button class="tab" data-tab="scheduling">Scheduling</button>
+            <button class="tab" data-tab="lifecycle">Case Lifecycle</button>
+            <button class="tab" data-tab="data">Data Management</button>
+            <button class="tab" data-tab="requirements">What I Need</button>
+        </div>
+
+        <div class="tab-content active" data-content="journey">
+            <div class="content-card">
+                <h2>Complete Customer Journey</h2>
+                <p>From first message to pickup completion, here's how the system guides each customer through the process.</p>
+                
+                <div class="flow-diagram">
+                    <div class="flow-step highlight">
+                        <h4>Initial Contact</h4>
+                        <p>Customer messages via Facebook/Instagram ads</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <h4>Phone Info</h4>
+                        <p>AI collects brand, model, carrier status</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <h4>Photo Request</h4>
+                        <p>Bot asks for front/back photos</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step highlight">
+                        <h4>Human Grading</h4>
+                        <p>You grade condition in Slack</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <h4>Quote Delivered</h4>
+                        <p>Automatic price from database</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <h4>Scheduling</h4>
+                        <p>Customer books available time slot</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step highlight">
+                        <h4>Pickup</h4>
+                        <p>You complete transaction</p>
+                    </div>
+                </div>
+
+                <h3>Example Customer Conversation</h3>
+                <div class="conversation-mockup">
+                    <div class="message user">
+                        <div class="message-bubble">
+                            <div class="message-sender">Customer</div>
+                            Hey I saw your ad, interested in selling my phone
+                        </div>
+                    </div>
+                    
+                    <div class="message bot">
+                        <div class="message-bubble">
+                            <div class="message-sender">Cellutions Bot</div>
+                            Hey! Thanks for reaching out. I'd love to give you a quote. What brand is your phone? (Apple, Samsung, Google, etc.)
+                        </div>
+                    </div>
+                    
+                    <div class="message user">
+                        <div class="message-bubble">
+                            <div class="message-sender">Customer</div>
+                            Its an iphone 15 pro
+                        </div>
+                    </div>
+                    
+                    <div class="message bot">
+                        <div class="message-bubble">
+                            <div class="message-sender">Cellutions Bot</div>
+                            Perfect! Is your iPhone 15 Pro carrier locked or unlocked?
+                        </div>
+                    </div>
+                    
+                    <div class="message user">
+                        <div class="message-bubble">
+                            <div class="message-sender">Customer</div>
+                            unlocked
+                        </div>
+                    </div>
+                    
+                    <div class="message bot">
+                        <div class="message-bubble">
+                            <div class="message-sender">Cellutions Bot</div>
+                            Great! To give you an accurate quote, I'll need to see the condition. Can you send me two photos - one of the front and one of the back of your phone?
+                        </div>
+                    </div>
+                    
+                    <div class="message user">
+                        <div class="message-bubble">
+                            <div class="message-sender">Customer</div>
+                            [sends photos]
+                        </div>
+                    </div>
+                    
+                    <div class="message bot">
+                        <div class="message-bubble">
+                            <div class="message-sender">Cellutions Bot</div>
+                            Thanks! I've received your photos and sent them for quality assessment. I'll have a quote for you shortly!
+                        </div>
+                    </div>
+                    
+                    <div class="message bot">
+                        <div class="message-bubble">
+                            <div class="message-sender">Cellutions Bot</div>
+                            Based on your iPhone 15 Pro (Unlocked, Excellent condition), I can offer you $650. Interested?
+                        </div>
+                    </div>
+                    
+                    <div class="message user">
+                        <div class="message-bubble">
+                            <div class="message-sender">Customer</div>
+                            Yes sounds good
+                        </div>
+                    </div>
+                    
+                    <div class="message bot">
+                        <div class="message-bubble">
+                            <div class="message-sender">Cellutions Bot</div>
+                            Awesome! What's your address so I can schedule a pickup?
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Multiple Phone Detection</h4>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>When the AI detects keywords like "I have 2 phones" or customer mentions another device:</p>
+                            <ul style="margin-top: 1rem;">
+                                <li>Creates a multi-phone case</li>
+                                <li>Collects model/carrier/condition for each device sequentially</li>
+                                <li>Requests 4+ photos (front/back for each phone)</li>
+                                <li>Bundles all phones into one grading request with clear labels</li>
+                                <li>Calculates total quote and provides single pickup time</li>
+                                <li>Bypasses 20-mile radius restriction automatically</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Distance Verification</h4>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>When customer provides address, system automatically:</p>
+                            <ul style="margin-top: 1rem;">
+                                <li>Calculates distance from your location</li>
+                                <li>If under 20 miles: Continues to scheduling</li>
+                                <li>If over 20 miles (single phone): Highlights in Slack for your approval</li>
+                                <li>If over 20 miles (multiple phones): Bypasses restriction, continues to scheduling</li>
+                                <li>You can approve/reject out-of-range pickups from Slack dashboard</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" data-content="ai">
+            <div class="content-card">
+                <h2>AI Agent Capabilities</h2>
+                <p>Powered by Claude, the agent handles natural conversations while collecting structured data.</p>
+
+                <h3>Core Functions</h3>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Conversation Management</h4>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <ul>
+                                <li><strong>Memory:</strong> Remembers conversation history using n8n's Simple Memory + Google Sheets case tracking</li>
+                                <li><strong>Context Awareness:</strong> Tracks case status (collecting_model → awaiting_photos → quoted → scheduled)</li>
+                                <li><strong>Multi-Turn Conversations:</strong> Handles follow-up questions and clarifications naturally</li>
+                                <li><strong>Returning Customers:</strong> Recognizes previous transactions, creates new case with existing info</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Data Collection Tools</h4>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>The agent has access to these tools to autonomously move cases forward:</p>
+                            <ul style="margin-top: 1rem;">
+                                <li><strong>lookup_customer_case:</strong> Retrieves case status and conversation history</li>
+                                <li><strong>update_case_status:</strong> Updates current stage of the case</li>
+                                <li><strong>search_phone_database:</strong> Finds matches in pricing Google Sheet (handles variations like "15 pro" → "iPhone 15 Pro")</li>
+                                <li><strong>verify_address_distance:</strong> Checks if address is within 20-mile radius</li>
+                                <li><strong>create_manual_review:</strong> Flags case for human intervention when confused</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Intelligent Matching</h4>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>Phone Name Normalization:</strong></p>
+                            <p>Uses AI-powered matching to handle customer variations:</p>
+                            <ul style="margin-top: 1rem;">
+                                <li>"15 pro max" → "iPhone 15 Pro Max"</li>
+                                <li>"s23 ultra" → "Samsung Galaxy S23 Ultra"</li>
+                                <li>"pixel 8" → "Google Pixel 8"</li>
+                            </ul>
+                            <p style="margin-top: 1rem;">If ambiguous, returns top 3 matches and confirms with customer.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Edge Case Handling</h4>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <ul>
+                                <li><strong>Out of Context Messages:</strong> FAQ knowledge base for common questions, sends to manual review if not found</li>
+                                <li><strong>Unclear Responses:</strong> Asks clarifying questions before proceeding</li>
+                                <li><strong>Phone Not in Database:</strong> "Sorry, we don't buy that model"</li>
+                                <li><strong>Customer Ghosting:</strong> Case stays in pending state, no follow-up (can resume if they message again)</li>
+                                <li><strong>Negotiation Attempts:</strong> Sends to manual review channel</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Technical Implementation</h4>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>Meta API Integration:</strong></p>
+                            <ul style="margin-top: 1rem;">
+                                <li>Webhook receives messages from Facebook/Instagram</li>
+                                <li>HTTP Request node sends responses via Graph API</li>
+                                <li>Handles 24-hour messaging window restriction</li>
+                            </ul>
+                            
+                            <p style="margin-top: 1.5rem;"><strong>Business Hours:</strong></p>
+                            <ul style="margin-top: 1rem;">
+                                <li>Only responds during configured business hours</li>
+                                <li>Messages outside hours are queued and answered when open</li>
+                            </ul>
+                            
+                            <p style="margin-top: 1.5rem;"><strong>Tone & Voice:</strong></p>
+                            <ul style="margin-top: 1rem;">
+                                <li>Trained on your existing chat logs to match your communication style</li>
+                                <li>Friendly, professional, and efficient</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" data-content="slack">
+            <div class="content-card">
+                <h2>Slack Dashboard Overview</h2>
+                <p>Your central command center for managing all automated cases.</p>
+
+                <h3>Channel Structure</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 2rem 0;">
+                    <div class="content-card" style="margin: 0;">
+                        <h4 style="color: var(--accent-yellow); margin-bottom: 0.5rem;">#grading-requests</h4>
+                        <p style="color: var(--text-secondary);">Photos arrive here for condition assessment. Click grade buttons to continue automation.</p>
+                    </div>
+                    <div class="content-card" style="margin: 0;">
+                        <h4 style="color: var(--accent-yellow); margin-bottom: 0.5rem;">#scheduled-pickups</h4>
+                        <p style="color: var(--text-secondary);">All confirmed pickups with full case details, pickup management buttons, and daily summaries.</p>
+                    </div>
+                    <div class="content-card" style="margin: 0;">
+                        <h4 style="color: var(--accent-yellow); margin-bottom: 0.5rem;">#manual-review</h4>
+                        <p style="color: var(--text-secondary);">Cases requiring human intervention (negotiations, confusion, out-of-range requests).</p>
+                    </div>
+                </div>
+
+                <h3>Grading Request Example</h3>
+                <div class="slack-mockup">
+                    <div class="slack-header">
+                        <span class="slack-channel"># grading-requests</span>
+                    </div>
+                    
+                    <div class="slack-message">
+                        <div class="slack-avatar">CB</div>
+                        <div class="slack-content">
+                            <div>
+                                <span class="slack-author">Cellutions Bot</span>
+                                <span class="slack-time">2:34 PM</span>
+                            </div>
+                            <div class="slack-text">
+                                <strong>New Grading Request</strong><br>
+                                Case ID: CS-2024-0156
+                            </div>
+                            
+                            <div class="slack-divider"></div>
+                            
+                            <div class="slack-field">
+                                <div class="slack-field-label">Phone Model</div>
+                                <div class="slack-field-value">iPhone 15 Pro</div>
+                            </div>
+                            
+                            <div class="slack-field">
+                                <div class="slack-field-label">Carrier Status</div>
+                                <div class="slack-field-value">Unlocked</div>
+                            </div>
+                            
+                            <div class="slack-field">
+                                <div class="slack-field-label">Customer Description</div>
+                                <div class="slack-field-value">"Phone is in great condition, just some minor scratches on the back from normal use. Screen is perfect."</div>
+                            </div>
+                            
+                            <div class="slack-field">
+                                <div class="slack-field-label">Photos</div>
+                                <div class="slack-images">
+                                    <div class="slack-image">📱 Front Photo</div>
+                                    <div class="slack-image">📱 Back Photo</div>
+                                </div>
+                            </div>
+                            
+                            <div class="slack-divider"></div>
+                            
+                            <div class="slack-text" style="margin-bottom: 0.5rem;"><strong>Select Condition Grade:</strong></div>
+                            <div class="slack-buttons">
+                                <button class="slack-button">✨ Mint</button>
+                                <button class="slack-button">⭐ Excellent</button>
+                                <button class="slack-button">👍 Good</button>
+                                <button class="slack-button">👌 Fair</button>
+                                <button class="slack-button">🔧 Cracked Back</button>
+                                <button class="slack-button">📱 LCD Issue</button>
+                                <button class="slack-button">📸 Request Better Photos</button>
+                                <button class="slack-button">❌ Reject Phone</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Scheduled Pickup Example</h3>
+                <div class="slack-mockup">
+                    <div class="slack-header">
+                        <span class="slack-channel"># scheduled-pickups</span>
+                    </div>
+                    
+                    <div class="slack-message">
+                        <div class="slack-avatar">CB</div>
+                        <div class="slack-content">
+                            <div>
+                                <span class="slack-author">Cellutions Bot</span>
+                                <span class="slack-time">3:15 PM</span>
+                            </div>
+                            <div class="slack-text">
+                                <strong>✅ New Pickup Scheduled</strong><br>
+                                Case ID: CS-2024-0156
+                            </div>
+                            
+                            <div class="slack-divider"></div>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div>
+                                    <div class="slack-field">
+                                        <div class="slack-field-label">Pickup Time</div>
+                                        <div class="slack-field-value">Tomorrow, 2:00 PM - 2:30 PM</div>
+                                    </div>
+                                    
+                                    <div class="slack-field">
+                                        <div class="slack-field-label">Address</div>
+                                        <div class="slack-field-value">123 Main St, Long Beach, CA 90802</div>
+                                    </div>
+                                    
+                                    <div class="slack-field">
+                                        <div class="slack-field-label">Distance</div>
+                                        <div class="slack-field-value">8.3 miles <span class="badge success">Within Range</span></div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <div class="slack-field">
+                                        <div class="slack-field-label">Phone Details</div>
+                                        <div class="slack-field-value">iPhone 15 Pro (Unlocked, Excellent)</div>
+                                    </div>
+                                    
+                                    <div class="slack-field">
+                                        <div class="slack-field-label">Quoted Amount</div>
+                                        <div class="slack-field-value" style="font-size: 1.5rem; color: var(--accent-yellow);">$650</div>
+                                    </div>
+                                    
+                                    <div class="slack-field">
+                                        <div class="slack-field-label">Customer</div>
+                                        <div class="slack-field-value"><a href="#" style="color: var(--accent-blue);">@john_doe_insta</a></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="slack-divider"></div>
+                            
+                            <div class="slack-buttons">
+                                <button class="slack-button primary">🚗 I'm On My Way</button>
+                                <button class="slack-button">✅ Pickup Complete</button>
+                                <button class="slack-button">💰 Renegotiate Price</button>
+                                <button class="slack-button">🔄 Reschedule</button>
+                                <button class="slack-button">❌ Cancel Pickup</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>End of Day Summary</h3>
+                <div class="slack-mockup">
+                    <div class="slack-header">
+                        <span class="slack-channel"># scheduled-pickups</span>
+                    </div>
+                    
+                    <div class="slack-message">
+                        <div class="slack-avatar">CB</div>
+                        <div class="slack-content">
+                            <div>
+                                <span class="slack-author">Cellutions Bot</span>
+                                <span class="slack-time">8:00 PM</span>
+                            </div>
+                            <div class="slack-text">
+                                <strong>📊 Daily Summary - December 30, 2025</strong>
+                            </div>
+                            
+                            <div class="slack-divider"></div>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1rem 0;">
+                                <div style="text-align: center; padding: 1rem; background: rgba(74, 222, 128, 0.1); border-radius: 8px;">
+                                    <div style="font-size: 2rem; color: var(--success);">5</div>
+                                    <div style="color: var(--text-secondary); font-size: 0.875rem;">Pickups Completed</div>
+                                </div>
+                                <div style="text-align: center; padding: 1rem; background: rgba(253, 185, 19, 0.1); border-radius: 8px;">
+                                    <div style="font-size: 2rem; color: var(--accent-yellow);">$2,850</div>
+                                    <div style="color: var(--text-secondary); font-size: 0.875rem;">Total Spent</div>
+                                </div>
+                                <div style="text-align: center; padding: 1rem; background: rgba(168, 213, 229, 0.1); border-radius: 8px;">
+                                    <div style="font-size: 2rem; color: var(--accent-blue);">12/15</div>
+                                    <div style="color: var(--text-secondary); font-size: 0.875rem;">Grading Requests</div>
+                                </div>
+                                <div style="text-align: center; padding: 1rem; background: rgba(239, 68, 68, 0.1); border-radius: 8px;">
+                                    <div style="font-size: 2rem; color: var(--error);">2</div>
+                                    <div style="color: var(--text-secondary); font-size: 0.875rem;">Manual Review Cases</div>
+                                </div>
+                            </div>
+                            
+                            <div class="slack-text" style="margin-top: 1rem;"><strong>Tomorrow's Schedule (3 pickups):</strong></div>
+                            <div style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.875rem;">
+                                • 10:00 AM - iPhone 14 Pro - $520<br>
+                                • 2:00 PM - Samsung S23 Ultra - $680<br>
+                                • 4:30 PM - iPhone 15 Pro - $650<br>
+                                <strong style="color: var(--accent-yellow); margin-top: 0.5rem; display: block;">Cash needed: $1,850</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Interactive Button Actions</h4>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>Grading Buttons:</strong></p>
+                            <ul style="margin-top: 0.5rem;">
+                                <li>Clicking a condition grade sends it to the agent → calculates quote → sends to customer</li>
+                                <li>"Request Better Photos" → bot asks customer for clearer images → restarts grading</li>
+                                <li>"Reject Phone" → bot tells customer "Sorry, we don't buy that model"</li>
+                            </ul>
+                            
+                            <p style="margin-top: 1.5rem;"><strong>Pickup Management:</strong></p>
+                            <ul style="margin-top: 0.5rem;">
+                                <li>"I'm On My Way" → sends message to customer via Meta (if within 24hr window, otherwise shows handle)</li>
+                                <li>"Pickup Complete" → closes case, updates Google Sheet</li>
+                                <li>"Renegotiate Price" → opens text input modal → updates final amount in records</li>
+                                <li>"Reschedule" → shows available time slots → updates calendar</li>
+                                <li>"Cancel Pickup" → marks case as cancelled, opens time slot</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" data-content="scheduling">
+            <div class="content-card">
+                <h2>Scheduling System</h2>
+                <p>Automated calendar management with customer-selected time slots.</p>
+
+                <h3>How It Works</h3>
+                <div class="flow-diagram">
+                    <div class="flow-step">
+                        <h4>You Set Availability</h4>
+                        <p>Block time in your calendar when you can't do pickups</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <h4>System Checks</h4>
+                        <p>Bot only shows open 30-min slots to customers</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <h4>Customer Books</h4>
+                        <p>Picks their preferred time from available slots</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <h4>Auto-Block</h4>
+                        <p>Time slot becomes unavailable for other bookings</p>
+                    </div>
+                </div>
+
+                <h3>Calendar Mockup</h3>
+                <div class="calendar-mockup">
+                    <div class="calendar-header">
+                        <h3>January 2026</h3>
+                        <div style="color: var(--text-secondary); font-size: 0.875rem;">
+                            <span class="badge success">Available</span>
+                            <span class="badge warning">Booked</span>
+                        </div>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="calendar-day header">Mon</div>
+                        <div class="calendar-day header">Tue</div>
+                        <div class="calendar-day header">Wed</div>
+                        <div class="calendar-day header">Thu</div>
+                        <div class="calendar-day header">Fri</div>
+                        <div class="calendar-day header">Sat</div>
+                        <div class="calendar-day header">Sun</div>
+                        
+                        <div class="calendar-day"></div>
+                        <div class="calendar-day"></div>
+                        <div class="calendar-day"></div>
+                        <div class="calendar-day">1</div>
+                        <div class="calendar-day booked" title="10:00 AM - iPhone 14">2</div>
+                        <div class="calendar-day available" title="2:00 PM slot available">3</div>
+                        <div class="calendar-day">4</div>
+                        
+                        <div class="calendar-day available" title="Multiple slots available">5</div>
+                        <div class="calendar-day booked" title="2:00 PM - S23 Ultra">6</div>
+                        <div class="calendar-day available">7</div>
+                        <div class="calendar-day booked" title="4:30 PM - iPhone 15">8</div>
+                        <div class="calendar-day available">9</div>
+                        <div class="calendar-day available">10</div>
+                        <div class="calendar-day">11</div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Time Slot Configuration</h4>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <ul>
+                                <li><strong>Slot Duration:</strong> 30-minute windows (e.g., 2:00 PM - 2:30 PM)</li>
+                                <li><strong>Availability:</strong> Managed entirely through your calendar - block days off, the bot handles the rest</li>
+                                <li><strong>No Double Booking:</strong> Once a slot is taken, it's removed from available options</li>
+                                <li><strong>Buffer Time:</strong> To be determined with you (back-to-back vs. automatic spacing)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Rescheduling</h4>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>Customer-Initiated:</strong></p>
+                            <ul style="margin-top: 0.5rem;">
+                                <li>Customer messages "I need to reschedule"</li>
+                                <li>Bot shows new available time slots</li>
+                                <li>Original slot opens back up</li>
+                                <li>Slack notification updates with new time</li>
+                            </ul>
+                            
+                            <p style="margin-top: 1.5rem;"><strong>Your-Initiated:</strong></p>
+                            <ul style="margin-top: 0.5rem;">
+                                <li>Click "Reschedule" button in Slack pickup message</li>
+                                <li>Select new time from available slots</li>
+                                <li>Bot messages customer with new time</li>
+                                <li>Calendar updates automatically</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Reminders</h4>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <ul>
+                                <li>Customer gets reminder message 1 hour before pickup (if within 24hr message window)</li>
+                                <li>You get end-of-day summary with tomorrow's schedule</li>
+                                <li>"I'm On My Way" button sends real-time notification to customer</li>
+                            </ul>
+                            <p style="margin-top: 1rem; color: var(--text-secondary);">
+                                <strong>Note:</strong> If pickup is scheduled more than 24 hours in advance, the reminder can't be sent via Meta API. In these cases, the Slack message will show the customer's handle so you can message them directly.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" data-content="lifecycle">
+            <div class="content-card">
+                <h2>Case Lifecycle & Status Tracking</h2>
+                <p>Every customer interaction is tracked as a "case" that moves through different stages.</p>
+
+                <h3>Status Flow</h3>
+                <div class="flow-diagram" style="flex-wrap: wrap;">
+                    <div class="flow-step">
+                        <h4>new</h4>
+                        <p>Initial message received</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <h4>collecting_info</h4>
+                        <p>Gathering phone details</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <h4>awaiting_photos</h4>
+                        <p>Requested images</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step highlight">
+                        <h4>awaiting_grade</h4>
+                        <p>In Slack for grading</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <h4>quoted</h4>
+                        <p>Price sent to customer</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <h4>collecting_address</h4>
+                        <p>Getting pickup location</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <h4>scheduling</h4>
+                        <p>Booking time slot</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step highlight">
+                        <h4>scheduled</h4>
+                        <p>Appears in Slack pickups</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <h4>completed</h4>
+                        <p>Pickup done, case closed</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <div class="flow-diagram">
+                        <div class="flow-step" style="border-color: var(--error);">
+                            <h4>manual_review</h4>
+                            <p>Bot confused or customer negotiating</p>
+                        </div>
+                        <div class="flow-step" style="border-color: var(--error);">
+                            <h4>cancelled</h4>
+                            <p>Pickup cancelled by either party</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Data Storage</h4>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>Google Sheets Structure:</strong></p>
+                            <p style="margin-top: 1rem;">Two main sheets in your workbook:</p>
+                            
+                            <div style="margin-top: 1.5rem;">
+                                <h4 style="color: var(--accent-blue); margin-bottom: 0.5rem;">1. Pricing Database</h4>
+                                <div class="sheet-mockup">
+                                    <table class="sheet-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Phone Model</th>
+                                                <th>Carrier Status</th>
+                                                <th>Condition</th>
+                                                <th>Price</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>iPhone 15 Pro</td>
+                                                <td>Unlocked</td>
+                                                <td>Mint</td>
+                                                <td>$750</td>
+                                            </tr>
+                                            <tr>
+                                                <td>iPhone 15 Pro</td>
+                                                <td>Unlocked</td>
+                                                <td>Excellent</td>
+                                                <td>$650</td>
+                                            </tr>
+                                            <tr>
+                                                <td>iPhone 15 Pro</td>
+                                                <td>Unlocked</td>
+                                                <td>Good</td>
+                                                <td>$550</td>
+                                            </tr>
+                                            <tr>
+                                                <td>iPhone 15 Pro</td>
+                                                <td>Locked</td>
+                                                <td>Excellent</td>
+                                                <td>$500</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Samsung S23 Ultra</td>
+                                                <td>Unlocked</td>
+                                                <td>Mint</td>
+                                                <td>$700</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: 1.5rem;">
+                                <h4 style="color: var(--accent-blue); margin-bottom: 0.5rem;">2. Customer Cases</h4>
+                                <div class="sheet-mockup">
+                                    <table class="sheet-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Case ID</th>
+                                                <th>Customer ID</th>
+                                                <th>Status</th>
+                                                <th>Phone Model</th>
+                                                <th>Condition</th>
+                                                <th>Quote</th>
+                                                <th>Final Amount</th>
+                                                <th>Pickup Time</th>
+                                                <th>Address</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>CS-2024-0156</td>
+                                                <td>ig_john_doe</td>
+                                                <td>scheduled</td>
+                                                <td>iPhone 15 Pro</td>
+                                                <td>Excellent</td>
+                                                <td>$650</td>
+                                                <td>-</td>
+                                                <td>Jan 2, 2PM</td>
+                                                <td>123 Main St...</td>
+                                            </tr>
+                                            <tr>
+                                                <td>CS-2024-0155</td>
+                                                <td>fb_sarah_k</td>
+                                                <td>completed</td>
+                                                <td>S23 Ultra</td>
+                                                <td>Mint</td>
+                                                <td>$700</td>
+                                                <td>$680</td>
+                                                <td>Dec 30, 3PM</td>
+                                                <td>456 Oak Ave...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <p style="margin-top: 1.5rem;"><strong>Conversation Memory:</strong></p>
+                            <ul style="margin-top: 0.5rem;">
+                                <li>n8n Simple Memory stores recent messages (by customer_id)</li>
+                                <li>Google Sheet stores case status and structured data</li>
+                                <li>Photos stored permanently (location TBD - Google Drive or n8n storage)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Returning Customers</h4>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>When a customer who's already sold a phone messages again:</p>
+                            <ul style="margin-top: 1rem;">
+                                <li>System recognizes their customer_id</li>
+                                <li>Greets them as a returning customer</li>
+                                <li>Creates a new case with a new Case ID</li>
+                                <li>Can reference their address from previous transaction</li>
+                                <li>Starts fresh collection process for the new phone</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" data-content="data">
+            <div class="content-card">
+                <h2>Data Management</h2>
+                <p>How information flows through the system and where it's stored.</p>
+
+                <h3>System Architecture</h3>
+                <div class="code-block">
+                    <code>
+Meta Business Suite (Messages) → Webhook → n8n Workflow
+    ↓
+AI Agent (Claude) + Simple Memory
+    ↓
+Google Sheets (Cases + Pricing)
+    ↓
+Slack (Grading + Pickups)
+    ↓
+Calendar (Scheduling)
+    ↓
+Back to Customer (Quotes, Confirmations, Reminders)
+                    </code>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Pricing Database Management</h4>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <ul>
+                                <li><strong>Format:</strong> One row per phone model + carrier status + condition combination</li>
+                                <li><strong>Updates:</strong> You manually update prices (rare - maybe once a year when new phones launch)</li>
+                                <li><strong>Lookup:</strong> Agent searches by model → carrier → condition → returns price</li>
+                                <li><strong>Missing Models:</strong> If phone not in sheet, bot says "Sorry, we don't buy that model"</li>
+                            </ul>
+                            
+                            <p style="margin-top: 1.5rem;"><strong>Condition Grades You'll Define:</strong></p>
+                            <ul style="margin-top: 0.5rem;">
+                                <li>Standard grades (Mint, Excellent, Good, Fair)</li>
+                                <li>Specific issues (Cracked Back, LCD Issue, etc.)</li>
+                                <li>Each grade has a different price in the sheet</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Photo Storage</h4>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>Photos sent by customers are:</p>
+                            <ul style="margin-top: 1rem;">
+                                <li>Received via Meta API (base64 or URL)</li>
+                                <li>Displayed in Slack grading request</li>
+                                <li>Stored permanently (Google Drive or n8n storage)</li>
+                                <li>Linked to case record for future reference</li>
+                                <li>Replaced if you request better photos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Privacy & Data Retention</h4>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <ul>
+                                <li>Customer data stored: Name/handle, address, phone model, photos, conversation history</li>
+                                <li>Retention: Cases not auto-deleted (you can manually clean up old records if needed)</li>
+                                <li>Privacy: Data only accessible to you via Google Sheets and Slack</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Backup & Reliability</h4>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <ul>
+                                <li><strong>Google Sheets:</strong> Automatically backed up by Google</li>
+                                <li><strong>n8n Workflow:</strong> Can be exported and re-imported</li>
+                                <li><strong>Meta API Downtime:</strong> Cases queue until service restored (you'll be notified)</li>
+                                <li><strong>Workflow Failure:</strong> Turn off automation, handle messages manually</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" data-content="requirements">
+            <div class="content-card">
+                <h2>What I Need From You</h2>
+                <p>To build this system, I'll need the following information and accounts set up.</p>
+
+                <h3>Accounts & Access</h3>
+                <ul class="checklist">
+                    <li>
+                        <div class="checklist-icon">📱</div>
+                        <div class="checklist-content">
+                            <h4>Meta Business Suite Access</h4>
+                            <p>I'll need admin access or you'll need to set up the Meta app and webhooks together</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-icon">💬</div>
+                        <div class="checklist-content">
+                            <h4>Slack Workspace</h4>
+                            <p>Either create a new workspace or add me to existing one where we'll set up the dashboard channels</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-icon">⚙️</div>
+                        <div class="checklist-content">
+                            <h4>n8n Cloud Account</h4>
+                            <p>Create account at n8n.io - I'll build the workflow in your account so you own it</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-icon">🗺️</div>
+                        <div class="checklist-content">
+                            <h4>Google Cloud Account (Maybe)</h4>
+                            <p>Only if we use Google Maps Distance Matrix API for distance verification. We'll decide if the free straight-line calculation is sufficient.</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <h3>Information Required</h3>
+                <ul class="checklist">
+                    <li>
+                        <div class="checklist-icon">📊</div>
+                        <div class="checklist-content">
+                            <h4>Complete Pricing Database</h4>
+                            <p>Google Sheet with all phone models, storage variants (if applicable), carrier statuses, condition grades, and corresponding prices</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-icon">🏆</div>
+                        <div class="checklist-content">
+                            <h4>Condition Grading System</h4>
+                            <p>Define all condition grades you use (Mint, Excellent, Good, Fair, Cracked Back, LCD Issue, etc.) with clear definitions</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-icon">💬</div>
+                        <div class="checklist-content">
+                            <h4>Chat Log Examples</h4>
+                            <p>Sample conversations showing your tone and communication style - I'll train the AI to match your voice</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-icon">🕐</div>
+                        <div class="checklist-content">
+                            <h4>Business Hours</h4>
+                            <p>What hours should the bot respond to messages? (e.g., 9 AM - 8 PM daily, or specific days)</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-icon">📍</div>
+                        <div class="checklist-content">
+                            <h4>Home/Business Address</h4>
+                            <p>Starting point for the 20-mile radius calculation</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-icon">❌</div>
+                        <div class="checklist-content">
+                            <h4>"Do Not Buy" List</h4>
+                            <p>Any conditions or criteria that make a phone ineligible (water damage, blacklisted carriers, iCloud locked, etc.)</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-icon">❓</div>
+                        <div class="checklist-content">
+                            <h4>FAQ Knowledge Base</h4>
+                            <p>Common questions customers ask and how you want the bot to respond (business hours, accepted payment, etc.)</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <h3>Decisions to Make Together</h3>
+                <ul class="checklist">
+                    <li>
+                        <div class="checklist-icon">⏰</div>
+                        <div class="checklist-content">
+                            <h4>Quote Expiration</h4>
+                            <p>Should quotes expire after X days, or remain valid indefinitely?</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-icon">📅</div>
+                        <div class="checklist-content">
+                            <h4>Pickup Time Buffering</h4>
+                            <p>Do you want automatic spacing between appointments, or allow back-to-back bookings?</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-icon">🌙</div>
+                        <div class="checklist-content">
+                            <h4>After-Hours Handling</h4>
+                            <p>Queue messages until morning, or send an auto-reply about business hours?</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-icon">📈</div>
+                        <div class="checklist-content">
+                            <h4>Analytics & Reporting</h4>
+                            <p>Do you want weekly/monthly reports beyond the daily summary?</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-icon">🚀</div>
+                        <div class="checklist-content">
+                            <h4>Rollout Strategy</h4>
+                            <p>Launch all at once, or test with limited ad spend first?</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checklist-icon">🔍</div>
+                        <div class="checklist-content">
+                            <h4>IMEI Checking</h4>
+                            <p>Do you want the system to ask for and verify IMEI numbers, or skip this entirely?</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <div style="margin-top: 3rem; padding: 2rem; background: rgba(253, 185, 19, 0.1); border-radius: 15px; border: 1px solid var(--accent-yellow);">
+                    <h3 style="color: var(--accent-yellow); margin-bottom: 1rem;">📋 Next Steps</h3>
+                    <ol style="padding-left: 1.5rem;">
+                        <li style="margin: 0.5rem 0;">Review this overview and note any questions or changes</li>
+                        <li style="margin: 0.5rem 0;">Gather the required information (pricing database, chat logs, etc.)</li>
+                        <li style="margin: 0.5rem 0;">Set up required accounts (Slack, n8n, Meta app if needed)</li>
+                        <li style="margin: 0.5rem 0;">Make decisions on the open questions above</li>
+                        <li style="margin: 0.5rem 0;">Schedule a follow-up call to finalize specifications</li>
+                        <li style="margin: 0.5rem 0;">Begin development and testing</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Tab switching
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.dataset.tab;
+                
+                // Remove active class from all tabs and contents
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(tc => tc.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                document.querySelector(`[data-content="${targetTab}"]`).classList.add('active');
+            });
+        });
+
+        // Accordion functionality
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const accordionItem = header.parentElement;
+                accordionItem.classList.toggle('active');
+            });
+        });
+
+        // Smooth scroll for nav links
+        const navLinks = document.querySelectorAll('.nav-links a');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
